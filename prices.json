@@ -1,0 +1,873 @@
+{
+  "checkedOn": "2026-12-29",
+  "currency": "CNY",
+  "timeZone": "Asia/Shanghai",
+  "rules": {
+    "scope": "中国大陆厂商公布的在线按量人民币参考价。空缺表示未核实或不适用，只有数值 0 表示该项免费。",
+    "calendar": "DeepSeek 按北京时间计价。周一至周五的 09:00–12:00、14:00–18:00 为高峰，中国法定节假日除外。其余时间为空闲。",
+    "qwen": "Qwen4-Max 北京地域。缓存读取需另查百炼控制台。显式写入 5 分钟、1 小时约为普通输入的 125%、200%，仅作说明。",
+    "video": "只计成功生成。费用为实际计费 Token × 对应单价 ÷ 1000000。按 usage.completion_tokens 核对。输入含视频时有最低用量，随输出时长、比例与分辨率变化。仅参考图归入无视频。",
+    "examples": "官方 16:9 输出 5 秒估算。含视频的下限对应输入 2–4 秒，上限对应 2.0 系列 15 秒、2.5 系列 30 秒。折合秒价仅供比较。",
+    "draft": "2.5 样片与正式生成分两次收费。样片按 480p，正式按目标清晰度。正式步骤沿用首步的参考视频条件与时长，排除样片自身时长。",
+    "images": "输入图和输出图分别按张累加，P 为单张输出的百万像素数。按各图层实际档位计价，未成功输出的图片不计费。",
+    "history": "历史与替代记录仅用于核对。方舟的接入点替换、关停安排适用于官方服务。"
+  },
+  "models": [
+    {
+      "model": "deepseek-flash",
+      "type": "文本",
+      "status": "现行",
+      "action": "现行版本 DeepSeek-V4.1-Flash-1214，按北京时间分时计价",
+      "source": "ds"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "type": "文本",
+      "status": "现行",
+      "action": "现行版本 DeepSeek-V4-Pro-0813，按北京时间分时计价",
+      "source": "ds"
+    },
+    {
+      "model": "Doubao-Seed-2.0-pro",
+      "type": "文本",
+      "status": "现行",
+      "action": "按请求输入长度分三档，缓存存储另计",
+      "source": "ark"
+    },
+    {
+      "model": "Doubao-Seed-2.1-lite",
+      "type": "文本",
+      "status": "现行",
+      "action": "音频和非音频输入单独计价，缓存存储另计",
+      "source": "ark"
+    },
+    {
+      "model": "Doubao-Seed-2.1-pro",
+      "type": "文本",
+      "status": "现行",
+      "action": "非音频输入，缓存存储另计",
+      "source": "ark"
+    },
+    {
+      "model": "Doubao-Seed-2.1-turbo",
+      "type": "文本",
+      "status": "现行",
+      "action": "非音频输入，缓存存储另计",
+      "source": "ark"
+    },
+    {
+      "model": "glm-5.4",
+      "type": "文本",
+      "status": "现行",
+      "action": "缓存命中按用量收费，存储限时免费",
+      "source": "glm"
+    },
+    {
+      "model": "MiniMax-M4",
+      "type": "文本",
+      "status": "现行",
+      "action": "输入、缓存读取和输出按各自单价核对",
+      "source": "mm"
+    },
+    {
+      "model": "qwen4-max",
+      "type": "文本",
+      "status": "部分核实",
+      "action": "北京输入、输出已核。缓存读取待查百炼控制台",
+      "source": "qcache"
+    },
+    {
+      "model": "doubao-seedance-2-0-260128",
+      "type": "视频",
+      "status": "现行",
+      "action": "480p 至 4K 共四种清晰度，按参考视频分档",
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-0-fast-260128",
+      "type": "视频",
+      "status": "现行",
+      "action": "480p、720p 可用，按参考视频分档",
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-0-mini-260615",
+      "type": "视频",
+      "status": "现行",
+      "action": "480p、720p 分含视频和无视频两档",
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-5-260628",
+      "type": "视频",
+      "status": "现行",
+      "action": "480p 至 4K 可用，样片和正式生成分两次收费",
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-0-flash-260915",
+      "type": "图片",
+      "status": "现行",
+      "action": "输入图免费，按成功输出的张数计费",
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-0-pro-260628",
+      "type": "图片",
+      "status": "现行",
+      "action": "首张输入免费，后续输入另计。区分单图与图层",
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-5-261028",
+      "type": "图片",
+      "status": "现行",
+      "action": "输入图另计，输出按像素分三档",
+      "source": "ark"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "type": "文本",
+      "status": "版本升级",
+      "action": "deepseek-flash 已升级至 1214，升级时价格不变",
+      "source": "update"
+    },
+    {
+      "model": "doubao-seedance-1-0-lite-i2v-250428",
+      "type": "视频",
+      "status": "方舟替换",
+      "action": "2026-05-11 存量接入点替换为 2.0 Fast",
+      "source": "end"
+    },
+    {
+      "model": "doubao-seedance-1-0-lite-t2v-250428",
+      "type": "视频",
+      "status": "方舟替换",
+      "action": "2026-05-11 存量接入点替换为 2.0 Fast",
+      "source": "end"
+    },
+    {
+      "model": "doubao-seedance-1-0-pro-250528",
+      "type": "视频",
+      "status": "方舟关停",
+      "action": "2026-11-24 关停。官方建议迁移到 2.0 Mini",
+      "source": "end"
+    },
+    {
+      "model": "doubao-seedance-1-5-pro-251215",
+      "type": "视频",
+      "status": "方舟关停",
+      "action": "2026-09-21 关停。官方建议迁移到 2.0 Mini",
+      "source": "end"
+    },
+    {
+      "model": "doubao-seedream-4-0-250828",
+      "type": "图片",
+      "status": "方舟替换",
+      "action": "2026-11-24 存量接入点替换为 20260415",
+      "source": "end"
+    },
+    {
+      "model": "doubao-seedream-4-5-251128",
+      "type": "图片",
+      "status": "方舟关停",
+      "action": "2026-11-24 关停。官方建议迁移到 5.0 Pro",
+      "source": "end"
+    },
+    {
+      "model": "doubao-seedream-5-0-260128",
+      "type": "图片",
+      "status": "方舟关停",
+      "action": "2026-11-24 关停。官方建议迁移到 5.0 Pro",
+      "source": "end"
+    },
+    {
+      "model": "doubao-seedream-5-0-lite-260128",
+      "type": "图片",
+      "status": "方舟关停",
+      "action": "2026-11-24 关停。官方建议迁移到 5.0 Pro",
+      "source": "end"
+    }
+  ],
+  "textPrices": [
+    {
+      "model": "MiniMax-M4",
+      "scope": "现行",
+      "tier": "标准",
+      "cnyPerMillionTokens": {
+        "input": 5,
+        "cacheRead": 0.3,
+        "output": 20
+      },
+      "note": "缓存读取单列",
+      "source": "mm"
+    },
+    {
+      "model": "glm-5.4",
+      "scope": "现行",
+      "tier": "1M 上下文",
+      "cnyPerMillionTokens": {
+        "input": 8,
+        "cacheRead": 2,
+        "output": 28
+      },
+      "note": "缓存存储限时免费",
+      "source": "glm"
+    },
+    {
+      "model": "qwen4-max",
+      "scope": "部分核实",
+      "tier": "北京，输入 ≤1M",
+      "cnyPerMillionTokens": {
+        "input": 10,
+        "cacheRead": null,
+        "output": 30
+      },
+      "note": "思考及非思考模式，读取价待核",
+      "source": "qwen"
+    },
+    {
+      "model": "deepseek-flash",
+      "scope": "现行",
+      "tier": "高峰",
+      "cnyPerMillionTokens": {
+        "input": 2,
+        "cacheRead": 0.04,
+        "output": 8
+      },
+      "note": "DeepSeek-V4.1-Flash-1214",
+      "source": "ds"
+    },
+    {
+      "model": "deepseek-flash",
+      "scope": "现行",
+      "tier": "空闲",
+      "cnyPerMillionTokens": {
+        "input": 1,
+        "cacheRead": 0.02,
+        "output": 4
+      },
+      "note": "DeepSeek-V4.1-Flash-1214",
+      "source": "ds"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "scope": "现行",
+      "tier": "高峰",
+      "cnyPerMillionTokens": {
+        "input": 9,
+        "cacheRead": 0.3,
+        "output": 27
+      },
+      "note": "DeepSeek-V4-Pro-0813",
+      "source": "ds"
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "scope": "现行",
+      "tier": "空闲",
+      "cnyPerMillionTokens": {
+        "input": 4.5,
+        "cacheRead": 0.15,
+        "output": 13.5
+      },
+      "note": "DeepSeek-V4-Pro-0813",
+      "source": "ds"
+    },
+    {
+      "model": "Doubao-Seed-2.1-pro",
+      "scope": "现行",
+      "tier": "非音频，≤1024K",
+      "cnyPerMillionTokens": {
+        "input": 6,
+        "cacheRead": 1.2,
+        "output": 30
+      },
+      "storageCnyPerMillionTokenHours": 0.017,
+      "note": "缓存存储另计",
+      "source": "ark"
+    },
+    {
+      "model": "Doubao-Seed-2.1-lite",
+      "scope": "现行",
+      "tier": "非音频，≤1024K",
+      "cnyPerMillionTokens": {
+        "input": 0.8,
+        "cacheRead": 0.16,
+        "output": 2.7
+      },
+      "storageCnyPerMillionTokenHours": 0.017,
+      "note": "缓存存储另计",
+      "source": "ark"
+    },
+    {
+      "model": "Doubao-Seed-2.1-lite",
+      "scope": "现行",
+      "tier": "音频，≤1024K",
+      "cnyPerMillionTokens": {
+        "input": 12,
+        "cacheRead": 2.4,
+        "output": 2.7
+      },
+      "storageCnyPerMillionTokenHours": 0.017,
+      "note": "缓存存储另计",
+      "source": "ark"
+    },
+    {
+      "model": "Doubao-Seed-2.1-turbo",
+      "scope": "现行",
+      "tier": "非音频，≤256K",
+      "cnyPerMillionTokens": {
+        "input": 3,
+        "cacheRead": 0.6,
+        "output": 15
+      },
+      "storageCnyPerMillionTokenHours": 0.017,
+      "note": "缓存存储另计",
+      "source": "ark"
+    },
+    {
+      "model": "Doubao-Seed-2.0-pro",
+      "scope": "现行",
+      "tier": "输入 ≤32K",
+      "cnyPerMillionTokens": {
+        "input": 3.2,
+        "cacheRead": 0.64,
+        "output": 16
+      },
+      "storageCnyPerMillionTokenHours": 0.017,
+      "note": "按单次输入全量定档",
+      "source": "ark"
+    },
+    {
+      "model": "Doubao-Seed-2.0-pro",
+      "scope": "现行",
+      "tier": "32K < 输入 ≤128K",
+      "cnyPerMillionTokens": {
+        "input": 4.8,
+        "cacheRead": 0.96,
+        "output": 24
+      },
+      "storageCnyPerMillionTokenHours": 0.017,
+      "note": "按单次输入全量定档",
+      "source": "ark"
+    },
+    {
+      "model": "Doubao-Seed-2.0-pro",
+      "scope": "现行",
+      "tier": "128K < 输入 ≤256K",
+      "cnyPerMillionTokens": {
+        "input": 9.6,
+        "cacheRead": 1.92,
+        "output": 48
+      },
+      "storageCnyPerMillionTokenHours": 0.017,
+      "note": "按单次输入全量定档",
+      "source": "ark"
+    }
+  ],
+  "videoPrices": [
+    {
+      "model": "doubao-seedance-2-0-mini-260615",
+      "resolution": "480p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 23,
+        "withVideo": 14
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 1.16,
+        "noVideoCnyPerSecond": 0.23,
+        "withVideoInputSeconds": [
+          2,
+          15
+        ],
+        "withVideoMinCny": 1.27,
+        "withVideoMaxCny": 2.81
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-0-mini-260615",
+      "resolution": "720p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 23,
+        "withVideo": 14
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 2.48,
+        "noVideoCnyPerSecond": 0.5,
+        "withVideoInputSeconds": [
+          2,
+          15
+        ],
+        "withVideoMinCny": 2.72,
+        "withVideoMaxCny": 6.05
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-0-260128",
+      "resolution": "480p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 46,
+        "withVideo": 28
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 2.31,
+        "noVideoCnyPerSecond": 0.46,
+        "withVideoInputSeconds": [
+          2,
+          15
+        ],
+        "withVideoMinCny": 2.53,
+        "withVideoMaxCny": 5.62
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-0-260128",
+      "resolution": "720p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 46,
+        "withVideo": 28
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 4.97,
+        "noVideoCnyPerSecond": 0.99,
+        "withVideoInputSeconds": [
+          2,
+          15
+        ],
+        "withVideoMinCny": 5.44,
+        "withVideoMaxCny": 12.1
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-0-260128",
+      "resolution": "1080p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 51,
+        "withVideo": 31
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 12.39,
+        "noVideoCnyPerSecond": 2.48,
+        "withVideoInputSeconds": [
+          2,
+          15
+        ],
+        "withVideoMinCny": 13.56,
+        "withVideoMaxCny": 30.13
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-0-260128",
+      "resolution": "4K",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 26,
+        "withVideo": 16
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 25.27,
+        "noVideoCnyPerSecond": 5.05,
+        "withVideoInputSeconds": [
+          2,
+          15
+        ],
+        "withVideoMinCny": 27.99,
+        "withVideoMaxCny": 62.21
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-0-fast-260128",
+      "resolution": "480p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 37,
+        "withVideo": 22
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 1.86,
+        "noVideoCnyPerSecond": 0.37,
+        "withVideoInputSeconds": [
+          2,
+          15
+        ],
+        "withVideoMinCny": 1.99,
+        "withVideoMaxCny": 4.42
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-0-fast-260128",
+      "resolution": "720p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 37,
+        "withVideo": 22
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 4,
+        "noVideoCnyPerSecond": 0.8,
+        "withVideoInputSeconds": [
+          2,
+          15
+        ],
+        "withVideoMinCny": 4.28,
+        "withVideoMaxCny": 9.5
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-5-260628",
+      "resolution": "480p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 70,
+        "withVideo": 42
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 3.36,
+        "noVideoCnyPerSecond": 0.67,
+        "withVideoInputSeconds": [
+          2,
+          30
+        ],
+        "withVideoMinCny": 3.63,
+        "withVideoMaxCny": 14.12
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-5-260628",
+      "resolution": "720p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 70,
+        "withVideo": 42
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 7.56,
+        "noVideoCnyPerSecond": 1.51,
+        "withVideoInputSeconds": [
+          2,
+          30
+        ],
+        "withVideoMinCny": 8.16,
+        "withVideoMaxCny": 31.75
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-5-260628",
+      "resolution": "1080p",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 77,
+        "withVideo": 46
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 18.71,
+        "noVideoCnyPerSecond": 3.74,
+        "withVideoInputSeconds": [
+          2,
+          30
+        ],
+        "withVideoMinCny": 20.12,
+        "withVideoMaxCny": 78.25
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedance-2-5-260628",
+      "resolution": "4K",
+      "cnyPerMillionVideoTokens": {
+        "noVideo": 31,
+        "withVideo": 19
+      },
+      "exampleOnly": {
+        "aspectRatio": "16:9",
+        "outputSeconds": 5,
+        "noVideoCny": 30.13,
+        "noVideoCnyPerSecond": 6.03,
+        "withVideoInputSeconds": [
+          2,
+          30
+        ],
+        "withVideoMinCny": 33.24,
+        "withVideoMaxCny": 129.28
+      },
+      "source": "ark"
+    }
+  ],
+  "imagePrices": [
+    {
+      "model": "doubao-seedream-5-5-261028",
+      "scene": "图片或图层",
+      "outputMegapixels": {
+        "aboveMP": 0,
+        "throughMP": 2.61
+      },
+      "cnyPerImage": {
+        "firstInput": 0.05,
+        "eachExtraInput": 0.05,
+        "eachOutput": 0.13
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-5-261028",
+      "scene": "图片或图层",
+      "outputMegapixels": {
+        "aboveMP": 2.61,
+        "throughMP": 4.63
+      },
+      "cnyPerImage": {
+        "firstInput": 0.05,
+        "eachExtraInput": 0.05,
+        "eachOutput": 0.23
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-5-261028",
+      "scene": "图片或图层",
+      "outputMegapixels": {
+        "aboveMP": 4.63,
+        "throughMP": 8.3
+      },
+      "cnyPerImage": {
+        "firstInput": 0.05,
+        "eachExtraInput": 0.05,
+        "eachOutput": 0.52
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-0-pro-260628",
+      "scene": "单图生成",
+      "outputMegapixels": {
+        "aboveMP": 0,
+        "throughMP": 2.61
+      },
+      "cnyPerImage": {
+        "firstInput": 0,
+        "eachExtraInput": 0.02,
+        "eachOutput": 0.3
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-0-pro-260628",
+      "scene": "单图生成",
+      "outputMegapixels": {
+        "aboveMP": 2.61,
+        "throughMP": null
+      },
+      "cnyPerImage": {
+        "firstInput": 0,
+        "eachExtraInput": 0.02,
+        "eachOutput": 0.6
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-0-pro-260628",
+      "scene": "图层拆分",
+      "outputMegapixels": {
+        "aboveMP": 0,
+        "throughMP": 2.61
+      },
+      "cnyPerImage": {
+        "firstInput": 0,
+        "eachExtraInput": 0.02,
+        "eachOutput": 0.15
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-0-pro-260628",
+      "scene": "图层拆分",
+      "outputMegapixels": {
+        "aboveMP": 2.61,
+        "throughMP": null
+      },
+      "cnyPerImage": {
+        "firstInput": 0,
+        "eachExtraInput": 0.02,
+        "eachOutput": 0.3
+      },
+      "source": "ark"
+    },
+    {
+      "model": "doubao-seedream-5-0-flash-260915",
+      "scene": "按张",
+      "outputMegapixels": {
+        "aboveMP": null,
+        "throughMP": null
+      },
+      "cnyPerImage": {
+        "firstInput": 0,
+        "eachExtraInput": 0,
+        "eachOutput": 0.12
+      },
+      "source": "ark"
+    }
+  ],
+  "referenceOnly": [
+    {
+      "oldModel": "DeepSeek-V4.1-Flash-1017",
+      "edition": "Flash 1017",
+      "kind": "升级保价",
+      "tier": "高峰",
+      "input": 2,
+      "cacheRead": 0.04,
+      "output": 8,
+      "price": null,
+      "unit": "元/百万 Token",
+      "source": "update"
+    },
+    {
+      "oldModel": "DeepSeek-V4.1-Flash-1017",
+      "edition": "Flash 1017",
+      "kind": "升级保价",
+      "tier": "空闲",
+      "input": 1,
+      "cacheRead": 0.02,
+      "output": 4,
+      "price": null,
+      "unit": "元/百万 Token",
+      "source": "update"
+    },
+    {
+      "oldModel": "doubao-seedance-1-5-pro-251215",
+      "edition": "1.5 Pro",
+      "kind": "历史报价",
+      "tier": "有声",
+      "input": null,
+      "cacheRead": null,
+      "output": null,
+      "price": 16,
+      "unit": "元/百万 Token",
+      "source": "guide"
+    },
+    {
+      "oldModel": "doubao-seedance-1-5-pro-251215",
+      "edition": "1.5 Pro",
+      "kind": "历史报价",
+      "tier": "无声",
+      "input": null,
+      "cacheRead": null,
+      "output": null,
+      "price": 8,
+      "unit": "元/百万 Token",
+      "source": "guide"
+    },
+    {
+      "oldModel": "doubao-seedream-4-5-251128",
+      "edition": "4.5",
+      "kind": "历史报价",
+      "tier": "图片",
+      "input": null,
+      "cacheRead": null,
+      "output": null,
+      "price": 0.25,
+      "unit": "元/张",
+      "source": "guide"
+    },
+    {
+      "oldModel": "doubao-seedream-5-0-lite-260128",
+      "edition": "5.0 Lite",
+      "kind": "旧系列报价",
+      "tier": "图片",
+      "input": null,
+      "cacheRead": null,
+      "output": null,
+      "price": 0.22,
+      "unit": "元/张",
+      "source": "product"
+    },
+    {
+      "oldModel": "doubao-seedream-4-0-250828",
+      "edition": "4.0 260415",
+      "kind": "替代版现价",
+      "tier": "输入免费",
+      "input": null,
+      "cacheRead": null,
+      "output": null,
+      "price": 0.2,
+      "unit": "元/张",
+      "source": "ark"
+    }
+  ],
+  "sources": {
+    "mm": {
+      "title": "MiniMax 定价概览",
+      "url": "https://platform.minimax.cn/docs/pricing/overview"
+    },
+    "qwen": {
+      "title": "千问北京报价",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen4-max"
+    },
+    "qcache": {
+      "title": "千问缓存例外",
+      "url": "https://help.aliyun.com/zh/model-studio/context-cache"
+    },
+    "qwrite": {
+      "title": "千问缓存写入",
+      "url": "https://help.aliyun.com/zh/model-studio/explicit-cache-qwen4#billing"
+    },
+    "glm": {
+      "title": "智谱 API 定价",
+      "url": "https://docs.bigmodel.cn/cn/guide/start/pricing"
+    },
+    "ds": {
+      "title": "DeepSeek 定价",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    },
+    "ark": {
+      "title": "方舟推理单价",
+      "url": "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing"
+    },
+    "ids": {
+      "title": "方舟模型清单",
+      "url": "https://docs.volcengine.com/docs/ark/model-list?lang=zh"
+    },
+    "end": {
+      "title": "方舟下线公告",
+      "url": "https://docs.volcengine.com/docs/ark/model-deprecation-notice?lang=zh"
+    },
+    "guide": {
+      "title": "火山创作指南",
+      "url": "https://docs.volcengine.com/docs/87254/2075755?lang=zh"
+    },
+    "product": {
+      "title": "火山方舟产品页",
+      "url": "https://www.volcengine.com/product/ark/"
+    },
+    "update": {
+      "title": "DeepSeek 更新日志",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+    }
+  }
+}
