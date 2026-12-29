@@ -22,19 +22,26 @@ https://cdn.jsdelivr.net/gh/maple-j/cn-model-prices@main/ratio_config.json
 
 `@main` 可能存在 CDN 缓存。复测指定版本时，把 `main` 替换为已核验的提交 SHA。同步对象是模型级价格，缺少可用渠道时不会自动开通模型。已有插件专价优先，须单独核实。
 
-| 类别 | 收录的 11 个 ID | 计费范围 |
+| 类别 | 收录的 13 个 ID（11 个模型，另含 2 个兼容名称） | 计费范围 |
 | --- | --- | --- |
 | 文本 | `MiniMax-M4`、`glm-5.4`、`doubao-seed-2-1-pro-260628`、`doubao-seed-2-1-turbo-260628` | 普通输入、缓存读取、输出。仅计推理，缓存存储等附加服务另计 |
 | 分时文本 | `deepseek-flash`、`deepseek-v4-pro` | 北京时间周一至周五 09:00–12:00、14:00–18:00 为高峰，结束时刻起为空闲 |
+| Flash 兼容名称 | `DeepSeek-V4.1-Flash-1017`、`DeepSeek-V4.1-Flash-1214` | 与本版 `deepseek-flash` 采用相同的分时单价，按完整 ID 分别同步 |
 | 视频 | `doubao-seedance-2-0-260128`、`doubao-seedance-2-0-fast-260128`、`doubao-seedance-2-0-mini-260615` | 按输出分辨率、参考视频和实际计费 Token 定价，秒价样例仅供阅读 |
 | 图片 | `doubao-seedream-5-0-flash-260915`、`doubao-seedream-5-0-pro-260628` | 按输出张数计价。Pro 区分像素档位与图层，输入图从第 2 张开始收费 |
+
+**DeepSeek Flash 同步后仍显示零价时**
+
+在同步预览中搜索渠道实际使用的完整 ID。例如渠道使用 `DeepSeek-V4.1-Flash-1017`，就选择该行并核对来源，单独同步 `deepseek-flash` 不会更新这一行。普通输入、缓存命中、输出每百万 Token 的高峰价分别为 2、0.04、8 元，空闲价分别为 1、0.02、4 元。应用后回到同名模型的「定价」核对分时表达式。
+
+[DeepSeek 版本公告](https://api-docs.deepseek.com/zh-cn/updates/)说明 1017 升级至 1214 时价格不变，官方 API 调用名仍为 `deepseek-flash`。两个版本名仅用于兼容网关报价。同步不会创建渠道或修改调用映射，使用前请核对上游实际支持的名称和计费口径。
 
 **已知边界**
 
 - DeepSeek 表达式沿用工作周规则，未扣除法定节假日。周一至周五恰逢节假日时，上述两个窗口按高峰收费，是厂商空闲单价的两倍。原始清单保留厂商节假日规则。
 - 豆包 Seed 2.1 的型号以[方舟模型清单](https://docs.volcengine.com/docs/ark/model-list?lang=zh)中的 Pro 和 Turbo 260628 版本为准。按[方舟在线推理价格](https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-pricing)的非音频输入档位核价，Pro 对应不超过 1024K，Turbo 不超过 256K。档位上限不代表模型实际上下文长度，表达式不校验请求长度或输入模态。
 - 图片和视频按 rc.52 内置 `doubao` 任务插件的用量字段核价。需要上游提供准确的完成计费用量，视频核对 `usage.completion_tokens`，图片核对每张的尺寸和输入图数量。若字段缺失，插件可能采用总量或估算值，无法保证最终费用一致。缺少证据的渠道请跳过。
-- Qwen4-Max 缓存读取价待核实。Seedance 2.5 的 4K 和样片、Seedream 5.5 的三档输出、豆包 2.1 Lite 的音频与缓存组合、豆包 2.0 Pro 长度分档未完整验证，暂不导入。文件不为旧 ID 或别名单独报价。应用前请检查渠道映射和插件专价。别名没有独立表达式且没有插件专价时，任务可能使用映射目标的新价格。
+- Qwen4-Max 缓存读取价待核实。Seedance 2.5 的 4K 和样片、Seedream 5.5 的三档输出、豆包 2.1 Lite 的音频与缓存组合、豆包 2.0 Pro 长度分档未完整验证，暂不导入。除表中两个 Flash 兼容名称外，未为其他旧 ID 或别名单独报价。应用前请检查渠道映射和插件专价。别名没有独立表达式且没有插件专价时，任务可能使用映射目标的新价格。
 
 ## 查价方法
 
