@@ -15,7 +15,8 @@
       "doubao-seedance-2-0-fast-260128": "tiered_expr",
       "doubao-seedance-2-0-260128": "tiered_expr",
       "doubao-seedream-5-0-flash-260915": "tiered_expr",
-      "doubao-seedream-5-0-pro-260628": "tiered_expr"
+      "doubao-seedream-5-0-pro-260628": "tiered_expr",
+      "qwen4-max": "tiered_expr"
     },
     "billing_expr": {
       "MiniMax-M4": "tier(\"standard\", p * 5 + cr * 0.30 + c * 20)",
@@ -30,7 +31,8 @@
       "doubao-seedance-2-0-fast-260128": "u(\"video_input\") == \"video\" ? tier(\"video\", u(\"tokens\") * 22 / 1000000) : tier(\"none\", u(\"tokens\") * 37 / 1000000)",
       "doubao-seedance-2-0-260128": "u(\"video_input\") == \"video\" ? (u(\"resolution\") == \"4k\" ? tier(\"video_4k\", u(\"tokens\") * 16 / 1000000) : (u(\"resolution\") == \"1080p\" ? tier(\"video_1080p\", u(\"tokens\") * 31 / 1000000) : tier(\"video_sd\", u(\"tokens\") * 28 / 1000000))) : (u(\"resolution\") == \"4k\" ? tier(\"none_4k\", u(\"tokens\") * 26 / 1000000) : (u(\"resolution\") == \"1080p\" ? tier(\"none_1080p\", u(\"tokens\") * 51 / 1000000) : tier(\"none_sd\", u(\"tokens\") * 46 / 1000000)))",
       "doubao-seedream-5-0-flash-260915": "tier(\"standard\", u(\"images_up_to_1_5k\") * 0.12 + u(\"images_above_1_5k\") * 0.12)",
-      "doubao-seedream-5-0-pro-260628": "u(\"layer_decomposition\") ? tier(\"layers\", u(\"images_up_to_1_5k\") * 0.15 + u(\"images_above_1_5k\") * 0.30 + max(u(\"input_images\") - 1, 0) * 0.02) : tier(\"standard\", u(\"images_up_to_1_5k\") * 0.30 + u(\"images_above_1_5k\") * 0.60 + max(u(\"input_images\") - 1, 0) * 0.02)"
+      "doubao-seedream-5-0-pro-260628": "u(\"layer_decomposition\") ? tier(\"layers\", u(\"images_up_to_1_5k\") * 0.15 + u(\"images_above_1_5k\") * 0.30 + max(u(\"input_images\") - 1, 0) * 0.02) : tier(\"standard\", u(\"images_up_to_1_5k\") * 0.30 + u(\"images_above_1_5k\") * 0.60 + max(u(\"input_images\") - 1, 0) * 0.02)",
+      "qwen4-max": "tier(\"standard\", p * 10 + cr * 0.5 + cc * 12.5 + c * 30)"
     }
   }
 }
